@@ -21,7 +21,7 @@ export function AlbertaExecutive({ data }: { data: ConstructionData }) {
   const regions = [...new Set(data.projects.map((p) => p.region))];
   return (
     <section className="space-y-6" aria-label="Alberta executive overview">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-x-6 gap-y-4 border-y border-line py-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           [
             'Pipeline records',
@@ -46,12 +46,11 @@ export function AlbertaExecutive({ data }: { data: ConstructionData }) {
             'Overdue checks, failed checks or reviews due',
           ],
         ].map(([label, value, note]) => (
-          <div
-            className="rounded-lg border border-line bg-surface p-5"
-            key={label}
-          >
+          <div className="min-w-0 py-2" key={label}>
             <p className="text-sm text-subtle">{label}</p>
-            <p className="my-2 text-3xl font-semibold text-brand">{value}</p>
+            <p className="my-2 font-[Georgia,serif] text-4xl font-normal tabular-nums text-brand">
+              {value}
+            </p>
             <p className="text-xs text-subtle">{note}</p>
           </div>
         ))}

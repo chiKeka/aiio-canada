@@ -98,7 +98,7 @@ export function GuidedProjectStory({
   return (
     <section className="flex h-full min-h-[540px] flex-col overflow-y-auto rounded-lg border border-line bg-surface lg:min-h-0">
       <nav
-        className="grid grid-cols-2 gap-1 border-b border-line p-2 sm:grid-cols-4"
+        className="grid grid-cols-2 gap-1 bg-workspace border-b border-line p-2 sm:grid-cols-4"
         aria-label="Briefing steps"
       >
         {steps.map((name, index) => (
@@ -116,7 +116,9 @@ export function GuidedProjectStory({
       </nav>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl">{steps[step]}</h2>
+          <h2 className="font-[Georgia,serif] text-3xl font-normal tracking-tight">
+            {steps[step]}
+          </h2>
           <span className="text-xs text-caution">
             {isOfficial
               ? 'Scope-matched calibration'
@@ -129,7 +131,7 @@ export function GuidedProjectStory({
               <p className="text-sm text-brand">
                 {analysis.asset.label} · {METROS[analysis.metroId]}
               </p>
-              <h3 className="mt-3 break-words text-3xl">
+              <h3 className="mt-3 break-words font-[Georgia,serif] text-3xl font-normal tracking-tight">
                 {projectName || 'Untitled project'}
               </h3>
               <p className="mt-3 text-sm text-subtle">

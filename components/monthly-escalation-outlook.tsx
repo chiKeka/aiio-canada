@@ -157,7 +157,9 @@ export function MonthlyEscalationOutlook({
     <div className="grid min-h-0 gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(310px,.6fr)]">
       <section className="flex min-w-0 flex-col rounded-lg border border-line bg-surface p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">Monthly outlook</h2>
+          <h2 className="font-[Georgia,serif] text-2xl font-normal tracking-tight">
+            Monthly outlook
+          </h2>
           <span className="rounded-full border border-caution/30 px-3 py-1 text-xs text-caution">
             {isOfficial
               ? 'Scope-matched calibrated input'

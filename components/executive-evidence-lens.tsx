@@ -42,12 +42,14 @@ export function ExecutiveEvidenceLens({
   const signals = buildExecutiveEvidence(analysis);
   const signal = signals.find((item) => item.id === selected) ?? signals[0];
   return (
-    <section className=" rounded-lg border border-line bg-surface p-5">
+    <section className="rounded-lg border border-line bg-surface p-4 sm:p-5">
       <header>
         <p className="text-sm text-brand">
           {projectName || 'Your project'} · {METROS[analysis.metroId]}
         </p>
-        <h2 className="mt-1 text-2xl">What supports this assessment?</h2>
+        <h2 className="mt-1 font-[Georgia,serif] text-3xl font-normal tracking-tight">
+          What supports this assessment?
+        </h2>
       </header>
       <div
         className="my-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4"

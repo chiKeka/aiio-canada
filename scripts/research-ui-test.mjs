@@ -23,8 +23,9 @@ page.on('console', (message) => {
     errors.push(message.text());
 });
 const routes = [
-  ['/', 'Alberta delivery outlook'],
-  ['/delivery', 'From evidence to delivery action'],
+  ['/', 'Explore the atlas.'],
+  ['/overview', 'Alberta overview'],
+  ['/delivery', 'Delivery decisions'],
   ['/research', 'Research observatory'],
   ['/evidence', 'Evidence register'],
   ['/pressure', 'Market pressure'],

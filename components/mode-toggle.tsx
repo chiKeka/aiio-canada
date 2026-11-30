@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 
 export function ModeToggle({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
-  const decisionMode = pathname === '/';
+  const decisionMode = pathname === '/overview';
   const researchMode = pathname === '/research';
 
   return (
@@ -18,9 +18,9 @@ export function ModeToggle({ compact = false }: { compact?: boolean }) {
         className={`rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
           decisionMode ? 'bg-surface text-ink' : 'text-subtle hover:text-brand'
         }`}
-        href="/"
+        href="/overview"
       >
-        {compact ? 'Decision' : 'Decision mode'}
+        {compact ? 'Overview' : 'Alberta overview'}
       </Link>
       <Link
         aria-current={researchMode ? 'page' : undefined}

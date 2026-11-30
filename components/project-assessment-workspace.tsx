@@ -28,7 +28,7 @@ const trades = ['Civil', 'Electrical', 'Mechanical', 'Other'] as const;
 const fieldClass =
   'mt-1 w-full rounded-md border border-line bg-surface px-3 py-2 text-ink';
 const buttonClass = 'rounded-md border border-line px-4 py-2 text-sm text-ink';
-const panelClass = 'rounded-xl border border-line bg-surface p-5 sm:p-6';
+const panelClass = 'rounded-lg border border-line bg-surface p-4 sm:p-6';
 type Basis = 'unknown' | 'assumption' | 'evidence';
 type PackageDraft = OwnerPackage & {
   basis: Basis;
@@ -590,7 +590,10 @@ export function ProjectAssessmentWorkspace({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm text-subtle">Assess my project</p>
-            <h2 id="owner-project-heading" className="text-2xl font-semibold">
+            <h2
+              id="owner-project-heading"
+              className="font-[Georgia,serif] text-3xl font-normal tracking-tight"
+            >
               Project inputs
             </h2>
           </div>
@@ -657,23 +660,26 @@ export function ProjectAssessmentWorkspace({
           </span>
           <span className="text-subtle">User inputs · not a forecast</span>
         </div>
-        <h2 id="owner-result-heading" className="mt-3 text-xl font-semibold">
+        <h2
+          id="owner-result-heading"
+          className="mt-3 font-[Georgia,serif] text-3xl font-normal tracking-tight"
+        >
           {input.project.supportedContext === false
             ? 'Unsupported context · qualitative only'
             : result?.qualified === 'conditional'
               ? 'Cost & schedule comparison'
               : 'AI effect not established'}
         </h2>
-        <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+        <dl className="mt-4 grid gap-4 border-y border-line py-4 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-subtle">Base budget</dt>
-            <dd className="mt-1 text-xl font-semibold">
+            <dd className="mt-1 break-words font-[Georgia,serif] text-3xl font-normal tracking-tight tabular-nums">
               {money(configuration.budgetMillions * 1e6)}
             </dd>
           </div>
           <div>
             <dt className="text-sm text-subtle">Entered variable exposure</dt>
-            <dd className="mt-1 text-xl font-semibold">
+            <dd className="mt-1 break-words font-[Georgia,serif] text-3xl font-normal tracking-tight tabular-nums">
               {knownExposure ? money(exposed) : 'Unknown'}
               <p className="text-xs font-normal text-subtle">
                 At risk, not added cost
@@ -682,7 +688,7 @@ export function ProjectAssessmentWorkspace({
           </div>
           <div>
             <dt className="text-sm text-subtle">Contingency reserve</dt>
-            <dd className="mt-1 text-xl font-semibold">
+            <dd className="mt-1 break-words font-[Georgia,serif] text-3xl font-normal tracking-tight tabular-nums">
               {configuration.contingencyPct}%
               <p className="text-xs font-normal text-subtle">
                 Separate from added cost

@@ -84,7 +84,7 @@ function ObservedPowerBoundary({ evidence }: { evidence: PowerEvidence }) {
             sources
           </span>
         </div>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-3 border-y border-line py-4 md:grid-cols-3">
           <PowerMetric
             label={`Requested load · ${evidence.requested_load.latest_application_period}`}
             value={`${(evidence.requested_load.latest_requested_load_mw / 1_000).toFixed(1)} GW`}
@@ -125,8 +125,10 @@ function PowerMetric({
   value: string;
 }) {
   return (
-    <article className="rounded-lg border border-line bg-surface p-5">
-      <p className="font-mono text-2xl font-semibold text-brand">{value}</p>
+    <article className="min-w-0 py-3">
+      <p className="font-[Georgia,serif] text-4xl font-normal tabular-nums text-brand">
+        {value}
+      </p>
       <h2 className="mt-3 text-sm font-medium">{label}</h2>
       <p className="mt-1 text-xs text-subtle">{note}</p>
     </article>

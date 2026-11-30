@@ -1,3 +1,4 @@
+import { AtlasMark } from '@/components/atlas-mark';
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
@@ -11,14 +12,20 @@ import {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface text-ink">
-      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <a
+        href="#atlas-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:bg-surface focus:p-2"
+      >
+        Skip to content
+      </a>
+      <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link
           className="flex items-center gap-3"
           href="/"
           aria-label="AIIO Canada home"
         >
           <span className="grid size-9 place-items-center rounded-full border border-[#bdd5ce] bg-white font-mono text-xs font-semibold text-[#17665f] shadow-[0_1px_2px_rgba(13,43,54,0.05)]">
-            AI
+            <AtlasMark />
           </span>
           <span>
             <span className="block text-sm font-semibold tracking-[-0.02em]">
@@ -68,19 +75,22 @@ export function PageIntro({
   eyebrow,
   title,
   description,
+  headingLevel = 1,
 }: {
   eyebrow: string;
   title: string;
   description: string;
+  headingLevel?: 1 | 2;
 }) {
+  const Heading = headingLevel === 1 ? 'h1' : 'h2';
   return (
     <section className="border-b border-line bg-workspace">
       <div className="mx-auto max-w-[1440px] px-4 py-7 sm:px-8">
-        <p className="text-xs font-medium text-brand">{eyebrow}</p>
-        <h1 className="mt-2 max-w-4xl text-[26px] font-semibold tracking-tight text-ink">
+        <p className="atlas-kicker">{eyebrow}</p>
+        <Heading className="atlas-page-title mt-2 max-w-4xl text-ink">
           {title}
-        </h1>
-        <p className="mt-3 max-w-4xl text-sm leading-6 text-subtle">
+        </Heading>
+        <p className="mt-2 max-w-4xl text-xs leading-5 text-subtle">
           {description}
         </p>
       </div>
@@ -119,28 +129,28 @@ export function WorkspaceShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="workspace workspace-layout min-h-screen bg-workspace text-ink lg:grid lg:grid-cols-[208px_minmax(0,1fr)]">
+    <div className="workspace workspace-layout min-h-screen bg-workspace text-ink lg:grid lg:grid-cols-[180px_minmax(0,1fr)]">
       <a
         href="#workspace-content"
         className="sr-only z-50 rounded bg-surface p-3 text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
-      <aside className="workspace-rail flex flex-col bg-rail text-white lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
+      <aside className="workspace-rail flex flex-col bg-rail text-ink lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
         <Link
           href="/"
-          className="flex h-[72px] shrink-0 items-center gap-3 border-b border-white/10 px-5"
+          className="flex h-[60px] shrink-0 items-center gap-3 border-b border-line px-5"
           aria-label="AIIO Canada home"
         >
-          <span className="grid size-8 place-items-center rounded-md border border-white/25 text-xs font-semibold">
-            AI
+          <span className="grid size-8 place-items-center rounded-full border border-brand/30 text-xs font-semibold">
+            <AtlasMark />
           </span>
           <span className="font-semibold">
-            AIIO <span className="font-normal text-white/70">Canada</span>
+            AIIO <span className="font-normal text-subtle">Canada</span>
           </span>
         </Link>
         <div className="px-3 py-4">
-          <p className="mb-3 hidden px-3 text-[11px] font-medium uppercase tracking-widest text-white/60 lg:block">
+          <p className="mb-3 hidden px-3 text-[11px] font-medium uppercase tracking-widest text-subtle lg:block">
             {research ? 'Research workspace' : 'Decision workspace'}
           </p>
           {navigation}
@@ -148,7 +158,7 @@ export function WorkspaceShell({
         {!research ? (
           <nav
             aria-label="Research and resources"
-            className="mt-auto hidden space-y-1 border-t border-white/10 px-3 py-5 text-[13px] text-white/80 lg:block"
+            className="mt-auto hidden space-y-1 border-t border-line px-3 py-5 text-[13px] text-subtle lg:block"
           >
             {[
               ['/research', 'Research observatory'],
@@ -161,7 +171,7 @@ export function WorkspaceShell({
               ['/status', 'System status'],
             ].map(([href, label]) => (
               <Link
-                className="block rounded-md px-3 py-2 hover:bg-rail-active hover:text-white"
+                className="block rounded-md px-3 py-2 hover:bg-rail-active hover:text-brand"
                 key={href}
                 href={href}
               >
@@ -170,7 +180,7 @@ export function WorkspaceShell({
             ))}
           </nav>
         ) : (
-          <p className="mt-auto hidden border-t border-white/10 px-6 py-5 text-xs leading-5 text-white/65 lg:block">
+          <p className="mt-auto hidden border-t border-line px-6 py-5 text-xs leading-5 text-subtle lg:block">
             Public research in development.
             <br />
             Evidence before estimates.
@@ -178,7 +188,7 @@ export function WorkspaceShell({
         )}
       </aside>
       <div className="min-w-0">
-        <header className="workspace-toolbar flex min-h-[72px] flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3 sm:px-8">
+        <header className="workspace-toolbar flex min-h-[60px] flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3 sm:px-8">
           <div className="text-[13px] text-subtle">{context}</div>
           <div className="flex flex-wrap items-center gap-2">
             {actions}
@@ -212,15 +222,15 @@ export function ResearchShell({ children }: { children: React.ReactNode }) {
       context={
         <>
           <span className="font-medium text-ink">AIIO Canada</span>
-          <span className="mx-2">/</span>Research workspace
+          <span className="mx-2">/</span>Research collection
         </>
       }
       actions={
         <Link
-          className="inline-flex h-10 items-center gap-2 rounded-md bg-brand px-4 text-sm font-medium text-white hover:bg-brand/90"
+          className="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-4 text-sm font-medium text-brand hover:bg-brand-soft"
           href="/"
         >
-          Open dashboard <ChevronRight className="size-4" />
+          Back to atlas <ChevronRight className="size-4" />
         </Link>
       }
     >

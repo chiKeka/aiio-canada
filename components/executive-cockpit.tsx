@@ -303,16 +303,22 @@ export function ExecutiveCockpit({
           className="flex gap-1 overflow-x-auto lg:flex-col"
           aria-label="Executive dashboard views"
         >
-          <Link href="/" className="px-3 py-3 text-sm text-white">
+          <Link
+            href="/"
+            className="rounded-md px-3 py-2 text-sm text-subtle hover:bg-brand-soft hover:text-brand"
+          >
             ← Alberta overview
           </Link>
-          <Link href="/delivery" className="px-3 py-3 text-sm text-white">
+          <Link
+            href="/delivery"
+            className="rounded-md px-3 py-2 text-sm text-subtle hover:bg-brand-soft hover:text-brand"
+          >
             Delivery decisions
           </Link>
           {views.map(({ id, label, icon: Icon }) => (
             <button
               aria-current={view === id ? 'page' : undefined}
-              className={`flex shrink-0 items-center gap-3 rounded-md px-3 py-3 text-left text-[13px] font-medium transition-colors ${view === id ? 'bg-rail-active text-white' : 'text-white/75 hover:bg-rail-active hover:text-white'}`}
+              className={`flex shrink-0 items-center gap-3 rounded-md px-3 py-2.5 text-left text-[12px] font-medium transition-colors ${view === id ? 'bg-brand-soft text-brand' : 'text-subtle hover:bg-brand-soft hover:text-brand'}`}
               key={id}
               onClick={() => setView(id)}
               type="button"
@@ -346,16 +352,16 @@ export function ExecutiveCockpit({
         )
       }
     >
-      <header className="workspace-heading mb-6 flex flex-wrap items-start justify-between gap-4">
+      <header className="workspace-heading mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
         <div>
-          <p className="mb-1 text-xs text-subtle">
+          <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-brand">
             {METROS[metroId]} · {ASSETS[assetId].label} ·{' '}
             {approvalStage.replaceAll('_', ' ')}
           </p>
-          <h1 className="text-[26px] font-semibold">
+          <h1 className="font-[Georgia,serif] text-[clamp(2rem,4vw,3.25rem)] font-normal leading-tight tracking-tight">
             {projectName || 'Untitled project'}
           </h1>
-          <p className="mt-2 text-[13px] text-subtle">
+          <p className="mt-2 text-xs text-subtle">
             Jan {startYear} – Dec {startYear + duration - 1} · {priceBasis}{' '}
             price basis · {releaseData.manifest.version}
           </p>
@@ -412,8 +418,9 @@ export function ExecutiveCockpit({
         ) : null}
       </header>
       {view !== 'assessment' ? (
-        <p className="mb-4 rounded-lg border border-line bg-surface p-4 text-sm text-subtle">
-          This view uses the separate budget sensitivity model. Return to Assess my project for package scheduling and exposed commitment results.
+        <p className="mb-4 border-l-2 border-caution/50 bg-caution-soft/50 px-4 py-3 text-xs text-subtle">
+          This view uses the separate budget sensitivity model. Return to Assess
+          my project for package scheduling and exposed commitment results.
         </p>
       ) : null}
       {view !== 'assessment' ? (

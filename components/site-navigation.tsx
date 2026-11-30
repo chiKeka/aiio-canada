@@ -26,7 +26,8 @@ import {
 } from '@/components/ui/sheet';
 
 const navigation = [
-  { href: '/', label: 'Alberta overview', icon: LayoutDashboard },
+  { href: '/', label: 'Atlas', icon: LayoutDashboard },
+  { href: '/overview', label: 'Alberta overview', icon: LayoutDashboard },
   {
     href: '/project-scenario?view=walkthrough',
     label: 'Guided story',
@@ -47,6 +48,12 @@ const navigation = [
   { href: '/digest', label: 'Evidence digest', icon: FileText },
   { href: '/downloads', label: 'Downloads', icon: Download },
   { href: '/status', label: 'System status', icon: ShieldCheck },
+  {
+    href: '/project-scenario?view=assessment',
+    label: 'Project assessment',
+    icon: Gauge,
+  },
+  { href: '/construction/pilot', label: 'Alberta pilot', icon: Layers3 },
 ];
 
 export function ResearchNavigation() {
@@ -58,8 +65,8 @@ export function ResearchNavigation() {
     >
       {navigation.map(({ href, label, icon: Icon }) => (
         <Link
-          aria-current={pathname === href.split('?')[0] ? 'page' : undefined}
-          className={`flex shrink-0 items-center gap-3 rounded-md px-3 py-3 text-[13px] ${pathname === href.split('?')[0] ? 'bg-rail-active font-medium text-white' : 'text-white/75 hover:bg-rail-active hover:text-white'}`}
+          aria-current={pathname === href ? 'page' : undefined}
+          className={`flex shrink-0 items-center gap-2 rounded-md px-2 py-2 text-[12px] ${pathname === href ? 'bg-rail-active font-medium text-brand' : 'text-subtle hover:bg-rail-active hover:text-brand'}`}
           href={href}
           key={href}
         >
@@ -78,10 +85,10 @@ export function DesktopNavigation() {
       aria-label="Primary navigation"
       className="hidden gap-1 text-xs xl:flex"
     >
-      {navigation.slice(1, 6).map(({ href, label }) => (
+      {navigation.slice(2, 7).map(({ href, label }) => (
         <Link
-          aria-current={pathname === href.split('?')[0] ? 'page' : undefined}
-          className={`rounded-md px-3 py-2 ${pathname === href.split('?')[0] ? 'bg-brand-soft text-brand' : 'text-subtle hover:bg-workspace'}`}
+          aria-current={pathname === href ? 'page' : undefined}
+          className={`rounded-md px-3 py-2 ${pathname === href ? 'bg-brand-soft text-brand' : 'text-subtle hover:bg-workspace'}`}
           href={href}
           key={href}
         >
@@ -119,10 +126,8 @@ export function MobileNavigation() {
         >
           {navigation.map(({ href, label, icon: Icon }) => (
             <Link
-              aria-current={
-                pathname === href.split('?')[0] ? 'page' : undefined
-              }
-              className={`flex items-center gap-3 rounded-md px-3 py-3 text-sm ${pathname === href.split('?')[0] ? 'bg-brand-soft font-medium text-brand' : 'text-subtle hover:bg-workspace'}`}
+              aria-current={pathname === href ? 'page' : undefined}
+              className={`flex items-center gap-3 rounded-md px-3 py-3 text-sm ${pathname === href ? 'bg-brand-soft font-medium text-brand' : 'text-subtle hover:bg-workspace'}`}
               href={href}
               key={href}
               onClick={() => setOpen(false)}
