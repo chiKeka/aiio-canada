@@ -38,6 +38,7 @@ jobs:
         run: |
           npm run test:planning
           npm run test:delivery
+          node --test tests/web-analytics.test.mjs
 
       - name: Test construction refresh and briefing
         run: |

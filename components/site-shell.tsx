@@ -63,9 +63,17 @@ export function SiteFooter() {
           development
         </p>
         <p className="font-mono">Observed ≠ inferred ≠ assumed ≠ scenario</p>
-        <Link className="underline underline-offset-2" href="/status">
-          System status
-        </Link>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <Link className="underline underline-offset-2" href="/status">
+            System status
+          </Link>
+          <a
+            className="underline underline-offset-2"
+            href="https://developers.cloudflare.com/web-analytics/about/"
+          >
+            Performance analytics
+          </a>
+        </div>
       </div>
     </footer>
   );
