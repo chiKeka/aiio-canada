@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { loadConstructionSnapshot } from '@/lib/construction-snapshot';
@@ -7,6 +8,7 @@ import { AdmDecisionBrief } from '@/components/adm-decision-brief';
 import { AlbertaExecutive } from '@/components/alberta-executive';
 import { AlbertaOverview } from '@/components/alberta-overview';
 import { SiteHeader, PageIntro, SiteFooter } from '@/components/site-shell';
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 export default async function Home({
