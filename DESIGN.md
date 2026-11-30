@@ -1,8 +1,8 @@
 # AIIO Canada — Design System
 
-> Civic observatory on warm paper; infrastructure systems in a midnight command room.
+> Civic observatory on warm paper; a map-led collection of inspectable infrastructure evidence.
 
-**Theme:** light-first analytical product with a dark graph surface
+**Theme:** visual-first light research atlas with cohesive analytical workspaces
 
 AIIO Canada is a dual-use public research program and executive decision tool. The interface must let an Assistant Deputy Minister, Treasury Board analyst, infrastructure planner, researcher, or investor understand the current decision boundary in seconds and inspect the evidence in depth without changing products.
 
@@ -17,6 +17,14 @@ The visual system combines useful patterns identified through [Refero Styles](ht
 | Research console | Compact methodological metadata, low-elevation category cards and explicit active/missing states in Research Mode | No decorative pastel dashboard wall; each surface must encode a research role |
 | Mission-control surface | One midnight section for graph pathways and system propagation | Do not scatter dark cards through the briefing surface |
 | Clinical semantic colour | Observed, inferred, assumed and scenario states retain distinct labels and tones | Colour never substitutes for status text |
+
+## Atlas collection direction
+
+The home experience is an atlas rather than a dashboard: an interactive, clearly schematic Alberta terrain register, a compact stage legend, and four illustrated exhibit groups giving access to the 13 primary destinations. The map reads the canonical published project register, retains its observation date, separates observed fields from inferred classification, and uses approximate source coordinates only. The decorative terrain marks do not represent geographic elevation or a factual route network. Missing coordinates and grouped overlapping points remain accessible via the records list.
+
+The shared workspace carries this direction throughout the research and decision tools: warm paper `#f5f4ef`, light surface `#fcfcf8`, ink `#202d2d`, evidence accents `#38675a`, hairline `#d5dacf`, and Georgia display headings. Use compact navigation, concise page titles, fine dividers, restrained flat number bands and inspectable source detail. Preserve the existing categorical and warning semantics, explicit null/readiness boundaries, all operational workflows, accessible controls, export formats and provenance.
+
+All primary and secondary views should use these tokens, including the construction pilot, project assessment and guided walkthrough. This direction supersedes the older dark command-room treatment wherever it conflicts with the atlas; a chart or graph must never use decorative styling that obscures evidence status. The original analytical overview remains reachable at `/overview` and via the legacy home content. No new empirical claims, model estimates, or evidence promotions are implied by the visual change.
 
 ## Product modes
 

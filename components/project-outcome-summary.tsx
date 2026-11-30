@@ -14,27 +14,31 @@ export function ProjectOutcomeSummary({
       aria-label="Cost allocation and delivery interpretation"
       data-testid="project-outcomes"
     >
-      <h2 className="text-lg font-semibold">
+      <h2 className="font-[Georgia,serif] text-2xl font-normal tracking-tight">
         Cost allocation and delivery risk
       </h2>
-      <dl className="mt-4 grid gap-5 md:grid-cols-3">
+      <dl className="mt-4 grid gap-5 border-y border-line py-4 md:grid-cols-3">
         <div>
-          <dt className="font-semibold">Contractor cost pressure</dt>
-          <dd>Amount unknown</dd>
+          <dt className="text-xs font-semibold text-subtle">
+            Contractor cost pressure
+          </dt>
+          <dd className="mt-2 font-[Georgia,serif] text-2xl">Amount unknown</dd>
           <dd className="mt-2 text-sm text-subtle">
             {outcomes.contractorCostPressure.interpretation}
           </dd>
         </div>
         <div>
-          <dt className="font-semibold">Taxpayer cost exposure</dt>
-          <dd>Amount unknown</dd>
+          <dt className="text-xs font-semibold text-subtle">
+            Taxpayer cost exposure
+          </dt>
+          <dd className="mt-2 font-[Georgia,serif] text-2xl">Amount unknown</dd>
           <dd className="mt-2 text-sm text-subtle">
             {outcomes.taxpayerCostExposure.interpretation}
           </dd>
         </div>
         <div>
-          <dt className="font-semibold">Delivery risk</dt>
-          <dd>
+          <dt className="text-xs font-semibold text-subtle">Delivery risk</dt>
+          <dd className="mt-2 font-[Georgia,serif] text-2xl">
             {outcomes.deliveryRisk.incrementalDelayMonths === null
               ? 'Timing unknown'
               : `${outcomes.deliveryRisk.incrementalDelayMonths} months of conditional incremental delay`}

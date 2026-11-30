@@ -43,11 +43,32 @@ function resolvedVersion(parent, dependency) {
   }
   throw new Error(`No resolved package identity for ${dependency}`);
 }
+// Legacy consumers removed by shadcn 4.23.1 must stay absent. An absent
+// path passes only after the lock and installed graph both establish absence.
+function assertRemovedPackage(dependency, entry = dependency) {
+  const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
+  assert.ok(
+    !Object.keys(lock.packages).some((key) =>
+      key.endsWith(`node_modules/${dependency}`),
+    ),
+    dependency,
+  );
+  assert.throws(
+    () => require.resolve(entry),
+    { code: 'MODULE_NOT_FOUND' },
+    dependency,
+  );
+}
 void test('each actual dependency consumer resolves the official same-major patched release', () => {
+  assertRemovedPackage(
+    '@modelcontextprotocol/sdk',
+    '@modelcontextprotocol/sdk/server/index.js',
+  );
+  assertRemovedPackage('express');
+  assertRemovedPackage('proxy-addr');
   for (const [parent, dependency, version] of [
-    ['shadcn', '@modelcontextprotocol/sdk', '1.31.0'],
+    ['shadcn', '@modelcontextprotocol/server', '2.4.0'],
     ['shadcn', 'postcss-selector-parser', '7.1.6'],
-    ['express', 'proxy-addr', '2.0.8'],
     ['next', 'sharp', '0.35.5'],
     ['miniflare', 'sharp', '0.35.5'],
     ['@tailwindcss/node', 'source-map-js', '1.2.2'],
@@ -61,6 +82,15 @@ void test('each actual dependency consumer resolves the official same-major patc
     );
 });
 void test('proxy subnet handling rejects spoofable mapped prefixes and preserves valid IPv4 trust', () => {
+  // The historical behavior test stays available if this dependency returns.
+  if (
+    !Object.keys(
+      JSON.parse(readFileSync('package-lock.json', 'utf8')).packages,
+    ).some((key) => key.endsWith('node_modules/proxy-addr'))
+  ) {
+    assertRemovedPackage('proxy-addr', 'proxy-addr');
+    return;
+  }
   isolated(`import proxyaddr from 'proxy-addr';
   assert.equal(proxyaddr.compile('::ffff:10.0.0.0/8')('203.0.113.4'), false);
   const trusted = proxyaddr.compile('10.0.0.0/8');
@@ -86,6 +116,18 @@ void test(
   },
 );
 void test('OAuth tokens retain issuer provenance instead of discarding the binding', () => {
+  // The historical behavior test stays available if this dependency returns.
+  if (
+    !Object.keys(
+      JSON.parse(readFileSync('package-lock.json', 'utf8')).packages,
+    ).some((key) => key.endsWith('node_modules/@modelcontextprotocol/sdk'))
+  ) {
+    assertRemovedPackage(
+      '@modelcontextprotocol/sdk',
+      '@modelcontextprotocol/sdk/server/index.js',
+    );
+    return;
+  }
   const child = spawnSync(
     process.execPath,
     [

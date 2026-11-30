@@ -16,7 +16,7 @@ import { reverseStress } from '@/lib/pilot-stress';
 
 const controlClass =
   'mt-2 block w-full rounded border border-line bg-surface p-2 text-ink';
-const panelClass = 'rounded-lg border border-line bg-surface p-5';
+const panelClass = 'rounded-lg border border-line bg-surface p-4 sm:p-6';
 
 export function AlbertaPilot() {
   const [capacity, setCapacity] = useState<string>('unknown');
@@ -82,7 +82,10 @@ export function AlbertaPilot() {
       </Link>
       <ProjectOutcomeSummary outcomes={outcomeInterpretation} schoolContext />
       <section className={panelClass} aria-labelledby="pilot-facts">
-        <h2 id="pilot-facts" className="text-lg font-semibold">
+        <h2
+          id="pilot-facts"
+          className="font-[Georgia,serif] text-2xl font-normal tracking-tight"
+        >
           Observed project accounting
         </h2>
         <p className="mt-3 text-sm leading-6">
@@ -173,7 +176,10 @@ export function AlbertaPilot() {
         </ul>
       </section>
       <section className={panelClass} aria-labelledby="pilot-planning">
-        <h2 id="pilot-planning" className="text-lg font-semibold">
+        <h2
+          id="pilot-planning"
+          className="font-[Georgia,serif] text-2xl font-normal tracking-tight"
+        >
           Conditional planning demonstration
         </h2>
         <p className="mt-3 text-sm leading-6">
@@ -264,7 +270,7 @@ export function AlbertaPilot() {
         </div>
         <div
           data-testid="pilot-result"
-          className="mt-5 rounded border border-line bg-workspace p-4"
+          className="mt-5 rounded-lg border border-line bg-brand-soft/50 p-4"
           aria-live="polite"
         >
           <h3 className="font-semibold">Paired scenario result</h3>
@@ -272,7 +278,7 @@ export function AlbertaPilot() {
             Zero incremental delay can still mean both cases miss the planning
             date. Read the protection result alongside the paired comparison.
           </p>
-          <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+          <dl className="mt-4 grid gap-4 border-y border-line py-4 text-sm sm:grid-cols-2">
             <div>
               <dt>School completion without AI work</dt>
               <dd>{completion(scenario.baselineCompletionMonth)}</dd>
@@ -330,10 +336,10 @@ export function AlbertaPilot() {
           {thresholdResult.thresholds[0].capacityByAIShift.map((t) => (
             <div
               key={t.dcReleaseOffsetMonths}
-              className="rounded border border-line p-3 text-sm"
+              className="border-y border-line px-2 py-3 text-sm"
             >
               <p>AI shift: {t.dcReleaseOffsetMonths} months</p>
-              <p className="mt-1 font-semibold">
+              <p className="mt-1 font-[Georgia,serif] text-xl font-normal tracking-tight">
                 {t.minimumTestedCapacityHours === null
                   ? 'Target not met in grid'
                   : `${t.minimumTestedCapacityHours} units/month`}
@@ -343,7 +349,10 @@ export function AlbertaPilot() {
         </div>
       </section>
       <section className={panelClass} aria-labelledby="pilot-research">
-        <h2 id="pilot-research" className="text-lg font-semibold">
+        <h2
+          id="pilot-research"
+          className="font-[Georgia,serif] text-2xl font-normal tracking-tight"
+        >
           Later causal research
         </h2>
         <p className="mt-3 text-sm leading-6">

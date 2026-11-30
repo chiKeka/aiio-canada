@@ -69,13 +69,15 @@ export function DecisionCockpitView({
     0.001,
   );
   return (
-    <section className=" rounded-lg border border-line bg-surface p-5">
+    <section className="rounded-lg border border-line bg-surface p-4 sm:p-5">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs text-subtle">
             {projectName} · {approvalStage.replaceAll('_', ' ')}
           </p>
-          <h2 className="mt-1 text-2xl">Scenario comparison</h2>
+          <h2 className="mt-1 font-[Georgia,serif] text-3xl font-normal tracking-tight">
+            Scenario comparison
+          </h2>
         </div>
         <span className="rounded-full border border-caution/30 px-3 py-1 text-xs text-caution">
           {isOfficial
@@ -83,7 +85,10 @@ export function DecisionCockpitView({
             : 'Assumption scenario · not validated'}
         </span>
       </header>
-      <nav className="my-4 flex gap-2" aria-label="Decision details">
+      <nav
+        className="my-4 flex flex-wrap gap-2 border-y border-line py-2"
+        aria-label="Decision details"
+      >
         {['decision', 'pathways', 'evidence'].map((id) => (
           <button
             key={id}
@@ -103,7 +108,9 @@ export function DecisionCockpitView({
               <p className="text-xs text-brand">
                 Next decision · {action.when}
               </p>
-              <h3 className="mt-2 text-2xl">{action.title}</h3>
+              <h3 className="mt-2 font-[Georgia,serif] text-2xl font-normal tracking-tight">
+                {action.title}
+              </h3>
               <p className="mt-2 text-sm text-subtle">{action.why}</p>
               <p className="mt-2 text-xs text-caution">
                 <Link href="/methods#planning-gates" className="underline">

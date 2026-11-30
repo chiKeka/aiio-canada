@@ -46,6 +46,9 @@ import quebecProjectRevisions from '@/data/model-runs/quebec_pqi_authorized_proj
 import quebecFullArchive from '@/data/model-runs/quebec_pqi_full_archive_longitudinal_v0.1.json';
 import quebecParserReview from '@/data/model-runs/quebec_pqi_parser_review_package_v0.1.json';
 import canadaCoverage from '@/data/model-runs/canada_cross_domain_coverage_v0.1.json';
+import empiricalEstimation from '@/data/model-runs/ai_attribution_empirical_estimation_v0.1.json';
+import practicalRoute from '@/data/model-runs/practical_evidence_route_current.json';
+import researchSurface from '@/public/data/research-surface.json';
 import {
   ResearchShell,
   PageIntro,
@@ -132,6 +135,11 @@ const attributionDomains = attributionDomainMeta.map((meta) => ({
 export function ObservatoryDashboard() {
   const [capex, setCapex] = useState(50);
   const [years, setYears] = useState(10);
+  const [coverageSelection, setCoverageSelection] = useState<{
+    geography: string;
+    domain: string;
+    record: { status: string; role: string; record_count: number };
+  } | null>(null);
 
   const scenario = useMemo(() => {
     const annual = capex / years;
@@ -184,23 +192,261 @@ export function ObservatoryDashboard() {
       />
       <SectionNavigation
         items={[
+          ['canada-coverage', 'Canada coverage'],
+          ['identification-gate', 'Research readiness'],
           ['top', 'Sandbox'],
           ['pressure', 'Pressure paths'],
-          ['identification-gate', 'Research readiness'],
-          ['canada-coverage', 'Canada coverage'],
         ]}
       />
       <section
-        id="top"
-        className="relative border-b border-line bg-surface text-ink"
+        id="canada-coverage"
+        className="border-b border-line bg-workspace"
       >
-        <div className="relative mx-auto grid max-w-[1440px] gap-6 px-5 py-8 sm:px-8 sm:py-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-8 lg:py-8">
-          <div className="inline-flex items-center gap-2 rounded-lg border border-caution/30 bg-caution-soft px-3 py-2 text-xs font-semibold text-caution xl:col-span-2">
+        <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-4 md:grid-cols-4">
+            {[
+              [
+                'Candidate panel rows',
+                empiricalEstimation.panel_summary.row_count,
+                'Not a valid estimation sample',
+              ],
+              [
+                'Eligible panel rows',
+                empiricalEstimation.panel_summary.estimation_eligible_row_count,
+                'Authorizing treatment and outcome',
+              ],
+              [
+                'Prospective project records',
+                practicalRoute.tracks.prospective_public_project_tracking
+                  .project_count,
+                `${practicalRoute.tracks.prospective_public_project_tracking.province_count} provinces`,
+              ],
+              [
+                'Hash-locked research artifacts',
+                researchSurface.artifact_count,
+                'Frozen workspace surface',
+              ],
+            ].map(([label, value, note]) => (
+              <div key={label} className="min-w-0 border-line">
+                <p className="text-xs font-medium text-subtle">{label}</p>
+                <p className="my-1 font-[Georgia,serif] text-4xl font-normal tracking-tight tabular-nums text-ink">
+                  {Number(value).toLocaleString('en-CA')}
+                </p>
+                <p className="text-xs leading-5 text-subtle">{note}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-brand">
+                Canada expansion map
+              </p>
+              <h2 className="mt-2 max-w-3xl font-[Georgia,serif] text-3xl font-normal tracking-tight text-ink">
+                Canada coverage atlas
+              </h2>
+            </div>
+            <p className="max-w-lg text-sm leading-6 text-subtle">
+              This matrix shows research readiness, not provincial performance.
+              Expansion-source records remain outside Decision Mode until their
+              validation and review gates pass.
+            </p>
+          </div>
+
+          <div className="mt-5 grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_16rem]">
+            <div className="min-w-0 overflow-hidden rounded-lg border border-line bg-surface">
+              <p className="border-b border-line bg-white px-4 py-3 font-mono text-[9px] uppercase tracking-[0.08em] text-subtle sm:hidden">
+                Swipe horizontally to inspect all evidence layers
+              </p>
+              <WorkspaceScrollRegion label="Research evidence table">
+                <table className="w-full min-w-[625px] border-collapse text-left">
+                  <caption className="sr-only">
+                    Research evidence coverage by province and evidence layer
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-line bg-workspace font-mono text-[10px] uppercase tracking-[0.1em] text-brand">
+                      <th className="px-3 py-3 font-semibold" scope="col">
+                        Province
+                      </th>
+                      {coverageColumns.map(([domain, label]) => (
+                        <th
+                          className="px-2 py-3 font-semibold text-center"
+                          key={domain}
+                          scope="col"
+                        >
+                          {label}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {canadaCoverage.geographies.map((row) => (
+                      <tr
+                        className="border-b border-line last:border-0"
+                        key={row.geography_id}
+                      >
+                        <th className="px-3 py-2" scope="row">
+                          <span className="block text-sm font-semibold text-ink">
+                            {row.geography_label}
+                          </span>
+                          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.08em] text-subtle">
+                            {row.geography_id === 'PR_48'
+                              ? 'Alberta pilot'
+                              : 'Coverage inventory'}
+                          </span>
+                        </th>
+                        {coverageColumns.map(([domain, domainLabel]) => (
+                          <td
+                            className="px-1 py-1.5"
+                            key={`${row.geography_id}-${domain}`}
+                          >
+                            <CoverageStatus
+                              status={row.domains[domain].status}
+                              label={`${row.geography_label} · ${domainLabel}`}
+                              active={
+                                coverageSelection?.geography ===
+                                  row.geography_label &&
+                                coverageSelection?.domain === domain
+                              }
+                              onSelect={() =>
+                                setCoverageSelection({
+                                  geography: row.geography_label,
+                                  domain,
+                                  record: row.domains[domain],
+                                })
+                              }
+                            />
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </WorkspaceScrollRegion>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line bg-white px-5 py-4 font-mono text-[9px] uppercase tracking-[0.07em] text-subtle">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-brand" /> Available
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="size-1.5 rounded-full bg-[#8ba8b8]" />{' '}
+                  Available with published gaps
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-px w-2 bg-subtle" /> Not available · not
+                  imputed
+                </span>
+              </div>
+            </div>
+
+            <aside
+              className="rounded-lg border border-line bg-surface p-4"
+              aria-label="Empirical publication gate"
+            >
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-caution">
+                Publication gate
+              </p>
+              <h3 className="mt-2 font-[Georgia,serif] text-2xl font-normal tracking-tight">
+                Causal readiness
+              </h3>
+              <div className="mt-4 space-y-4">
+                {empiricalEstimation.gate_checks.map((gate) => (
+                  <div key={gate.gate_id}>
+                    <div className="mb-2 flex justify-between gap-3 text-xs">
+                      <span className="capitalize">
+                        {gate.gate_id.replaceAll('_', ' ')}
+                      </span>
+                      <span className="font-semibold tabular-nums">
+                        {gate.observed} / {gate.required}
+                      </span>
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="h-2 overflow-hidden rounded-sm bg-workspace"
+                    >
+                      <div
+                        className="h-full bg-brand"
+                        style={{
+                          width: `${gate.required > 0 ? Math.min(100, (gate.observed / gate.required) * 100) : 0}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 border-t border-line pt-3 text-xs leading-5 text-caution">
+                {!empiricalEstimation.publication_boundary
+                  .effect_publication_authorized &&
+                  'Cost escalation and schedule-delay estimates remain null—not zero. '}
+                {empiricalEstimation.publication_boundary.reason}
+              </p>
+              <a
+                href="#identification-gate"
+                className="mt-3 inline-block text-xs font-semibold text-brand underline"
+              >
+                Inspect research readiness
+              </a>
+            </aside>
+          </div>
+          <div
+            className="mt-3 rounded-md border border-line bg-surface p-3 text-xs text-subtle"
+            aria-live="polite"
+          >
+            {coverageSelection ? (
+              <p>
+                <strong className="text-ink">
+                  {coverageSelection.geography} ·{' '}
+                  {coverageSelection.domain.replaceAll('_', ' ')}
+                </strong>{' '}
+                · {coverageSelection.record.status.replaceAll('_', ' ')} ·{' '}
+                {coverageSelection.record.record_count.toLocaleString('en-CA')}{' '}
+                source-specific records · role:{' '}
+                {coverageSelection.record.role.replaceAll('_', ' ')}. Counts do
+                not establish comparability or authorizing treatment.
+              </p>
+            ) : (
+              <p>
+                Select any coverage cell to inspect its evidence role and record
+                count.
+              </p>
+            )}
+          </div>
+          <div className="mt-6 grid gap-4 lg:grid-cols-2">
+            <article className="rounded-lg border border-line bg-workspace p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-brand">
+                <CircleCheck className="size-4" />
+                <h3 className="text-sm font-semibold">Comparable now</h3>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-brand">
+                Coverage status, source vintage, within-publisher scenario
+                spread, and like-for-like quantities with aligned units, periods
+                and system boundaries.
+              </p>
+            </article>
+            <article className="rounded-lg border border-caution/30 bg-caution-soft p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-caution">
+                <LockKeyhole className="size-4" />
+                <h3 className="text-sm font-semibold">Held behind the gate</h3>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-caution">
+                Ontario data-centre energy versus Quebec winter peak, B.C.
+                supply actions as spare capacity, or any conversion of
+                province-wide capex into a transmission build requirement.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="top"
+        className="relative border-b border-line bg-workspace text-ink"
+      >
+        <div className="relative mx-auto grid max-w-[1440px] gap-6 px-5 py-6 sm:px-8 xl:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:px-8">
+          <div className="inline-flex items-center gap-2 border-l-2 border-caution/40 bg-caution-soft px-3 py-2 text-xs font-semibold text-caution xl:col-span-2">
             <AlertTriangle className="size-4" /> Counterfactual structural
             diagnostic · not a finding or forecast
           </div>
           <div className="max-w-4xl">
-            <div className="mb-7 flex flex-wrap items-center gap-2">
+            <div className="mb-5 flex flex-wrap items-center gap-2">
               <Badge className="border-line bg-workspace text-brand">
                 Alberta pilot
               </Badge>
@@ -215,10 +461,10 @@ export function ObservatoryDashboard() {
                 expansion plan documented
               </span>
             </div>
-            <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">
               Framing question
             </p>
-            <h2 className="text-xl font-semibold leading-7 text-ink">
+            <h2 className="font-[Georgia,serif] text-3xl font-normal leading-snug tracking-tight text-ink">
               Where could AI capital spending create{' '}
               <span className="">pressure</span> on public infrastructure
               delivery?
@@ -229,7 +475,7 @@ export function ObservatoryDashboard() {
               Alberta, then expanding across Canada. It does not measure
               realized effects.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Button
                 size="lg"
                 className="h-11 bg-brand px-4 text-white hover:bg-brand/90"
@@ -278,7 +524,7 @@ export function ObservatoryDashboard() {
                 </Badge>
               </CardAction>
             </CardHeader>
-            <CardContent className="space-y-7 pt-1">
+            <CardContent className="space-y-5 pt-1">
               <label className="block">
                 <span className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.08em] text-subtle">
                   AI infrastructure investment
@@ -319,7 +565,7 @@ export function ObservatoryDashboard() {
                   ))}
                 </div>
               </div>
-              <div className="grid grid-cols-3 gap-2 border-t border-line pt-5">
+              <div className="grid grid-cols-3 gap-2 border-y border-line py-4">
                 <Metric
                   label="Annual flow"
                   value={`$${scenario.annual.toFixed(1)}B`}
@@ -915,123 +1161,6 @@ export function ObservatoryDashboard() {
         </div>
       </section>
 
-      <section
-        id="canada-coverage"
-        className="border-y border-line bg-workspace"
-      >
-        <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-8 lg:py-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-brand">
-                Canada expansion map
-              </p>
-              <h2 className="mt-3 max-w-3xl text-2xl font-medium tracking-[-0.04em] text-ink sm:text-2xl">
-                Coverage first. Comparison only when the quantities agree.
-              </h2>
-            </div>
-            <p className="max-w-lg text-sm leading-6 text-subtle">
-              This matrix shows research readiness, not provincial performance.
-              Expansion-source records remain outside Decision Mode until their
-              validation and review gates pass.
-            </p>
-          </div>
-
-          <div className="mt-9 overflow-hidden rounded-lg border border-line bg-surface">
-            <p className="border-b border-line bg-white px-4 py-3 font-mono text-[9px] uppercase tracking-[0.08em] text-subtle sm:hidden">
-              Swipe horizontally to inspect all evidence layers
-            </p>
-            <WorkspaceScrollRegion label="Research evidence table">
-              <table className="w-full min-w-[820px] border-collapse text-left">
-                <caption className="sr-only">
-                  Research evidence coverage by province and evidence layer
-                </caption>
-                <thead>
-                  <tr className="border-b border-line bg-workspace font-mono text-[10px] uppercase tracking-[0.1em] text-brand">
-                    <th className="px-5 py-4 font-semibold" scope="col">
-                      Province
-                    </th>
-                    {coverageColumns.map(([domain, label]) => (
-                      <th
-                        className="px-4 py-4 font-semibold"
-                        key={domain}
-                        scope="col"
-                      >
-                        {label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {canadaCoverage.geographies.map((row) => (
-                    <tr
-                      className="border-b border-line last:border-0"
-                      key={row.geography_id}
-                    >
-                      <th className="px-5 py-5" scope="row">
-                        <span className="block text-sm font-semibold text-ink">
-                          {row.geography_label}
-                        </span>
-                        <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.08em] text-subtle">
-                          {row.geography_id === 'PR_48'
-                            ? 'Alberta pilot'
-                            : 'Coverage inventory'}
-                        </span>
-                      </th>
-                      {coverageColumns.map(([domain]) => (
-                        <td
-                          className="px-4 py-5"
-                          key={`${row.geography_id}-${domain}`}
-                        >
-                          <CoverageStatus status={row.domains[domain].status} />
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </WorkspaceScrollRegion>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line bg-white px-5 py-4 font-mono text-[9px] uppercase tracking-[0.07em] text-subtle">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-brand" /> Available
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-workspace" />{' '}
-                Available with published gaps
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-caution" /> Not
-                available · not imputed
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-4 lg:grid-cols-2">
-            <article className="rounded-lg border border-line bg-workspace p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-brand">
-                <CircleCheck className="size-4" />
-                <h3 className="text-sm font-semibold">Comparable now</h3>
-              </div>
-              <p className="mt-3 text-sm leading-6 text-brand">
-                Coverage status, source vintage, within-publisher scenario
-                spread, and like-for-like quantities with aligned units, periods
-                and system boundaries.
-              </p>
-            </article>
-            <article className="rounded-lg border border-caution/30 bg-caution-soft p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-caution">
-                <LockKeyhole className="size-4" />
-                <h3 className="text-sm font-semibold">Held behind the gate</h3>
-              </div>
-              <p className="mt-3 text-sm leading-6 text-caution">
-                Ontario data-centre energy versus Quebec winter peak, B.C.
-                supply actions as spare capacity, or any conversion of
-                province-wide capex into a transmission build requirement.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section id="evidence" className="border-y border-line bg-workspace">
         <div className="mx-auto grid max-w-[1440px] gap-6 px-5 py-8 sm:px-8 lg:grid-cols-[1fr_auto] lg:px-8">
           <div className="flex gap-4">
@@ -1073,7 +1202,9 @@ export function ObservatoryDashboard() {
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="font-mono text-lg font-semibold text-ink">{value}</p>
+      <p className="break-words font-[Georgia,serif] text-2xl font-normal tabular-nums text-ink">
+        {value}
+      </p>
       <p className="mt-1 text-[10px] leading-4 text-subtle">{label}</p>
     </div>
   );
@@ -1092,7 +1223,7 @@ function FlowNode({
 }) {
   return (
     <div
-      className={`rounded-lg border p-4 text-center ${active ? 'border-brand/30 bg-surface' : 'border-line bg-surface'}`}
+      className={`rounded-lg border p-3 text-center ${active ? 'border-brand/30 bg-brand-soft' : 'border-line bg-workspace'}`}
     >
       <span
         className={`mx-auto mb-4 grid size-10 place-items-center rounded-full ${active ? 'bg-workspace text-brand' : 'bg-workspace text-subtle'}`}
@@ -1116,26 +1247,41 @@ function FlowArrow() {
   );
 }
 
-function CoverageStatus({ status }: { status: string }) {
+function CoverageStatus({
+  status,
+  label,
+  active,
+  onSelect,
+}: {
+  status: string;
+  label: string;
+  active: boolean;
+  onSelect: () => void;
+}) {
   const available = status === 'available';
   const incomplete = status === 'available_with_missingness';
   const tone = available
-    ? 'border-line bg-workspace text-brand'
+    ? 'border-brand/15 bg-brand-soft text-brand'
     : incomplete
-      ? 'border-line bg-workspace text-subtle'
-      : 'border-caution/30 bg-caution-soft text-caution';
-  const label = available
+      ? 'border-[#b6c6cc] bg-[#dce5e8] text-[#365767]'
+      : 'border-line bg-workspace text-subtle';
+  const description = available
     ? 'Available'
     : incomplete
-      ? 'With gaps'
+      ? 'Available with published gaps'
       : 'Not available';
   return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.06em] ${tone}`}
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-label={`${label}: ${description}`}
+      aria-pressed={active}
+      title={`${label}: ${description}`}
+      className={`grid h-8 w-full place-items-center rounded border text-center text-sm font-semibold ${tone} ${active ? 'ring-2 ring-brand' : ''}`}
     >
-      <span className="size-1.5 rounded-full bg-current opacity-70" />
-      {label}
-    </span>
+      <span aria-hidden="true">{available ? '●' : incomplete ? '◐' : '—'}</span>
+      <span className="sr-only">{description}</span>
+    </button>
   );
 }
 

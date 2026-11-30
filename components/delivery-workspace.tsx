@@ -109,10 +109,10 @@ export function DeliveryWorkspace({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <label className="text-sm">
+        <label className="block min-w-0 text-sm">
           Municipality / region
           <select
-            className="ml-3 rounded border border-line bg-surface p-2"
+            className="mt-1 block max-w-full rounded border border-line bg-surface p-2 sm:ml-3 sm:mt-0 sm:inline-block"
             value={region}
             onChange={(e) => setRegion(e.target.value)}
           >

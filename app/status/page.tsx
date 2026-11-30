@@ -25,7 +25,11 @@ export default function StatusPage() {
     freshness: currentFreshness,
     ageDays,
     cadence,
-  } = evaluateEvidenceHealth(digest, { ...receipts, release_vintage: freshness.as_of_date }, surface);
+  } = evaluateEvidenceHealth(
+    digest,
+    { ...receipts, release_vintage: freshness.as_of_date },
+    surface,
+  );
   const checks = [
     {
       icon: Database,
@@ -73,13 +77,13 @@ export default function StatusPage() {
         description="Operational health is separate from research authorization. The website can be healthy while decision-grade model outputs remain deliberately withheld."
       />
       <section className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 lg:px-8">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="divide-y divide-line border-y border-line">
           {checks.map(({ icon: Icon, label, value, ok }) => (
             <article
-              className="rounded-lg border border-line bg-white p-6"
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 py-5 sm:grid-cols-[145px_minmax(0,1fr)_minmax(0,1fr)] sm:items-center"
               key={label}
             >
-              <div className="flex items-start justify-between gap-4">
+              <div className="col-span-2 flex items-center gap-3 sm:col-span-1">
                 <Icon className="size-5 text-brand" />
                 <span
                   className={`rounded-full px-2.5 py-1 font-mono text-[9px] uppercase ${ok ? 'bg-workspace text-brand' : 'bg-workspace text-caution'}`}
@@ -87,8 +91,10 @@ export default function StatusPage() {
                   {ok ? 'ready' : 'withheld'}
                 </span>
               </div>
-              <p className="mt-8 text-xs text-subtle">{label}</p>
-              <p className="mt-1 text-xl font-medium text-ink">{value}</p>
+              <p className="text-sm text-subtle">{label}</p>
+              <p className="text-right font-[Georgia,serif] text-xl text-ink sm:text-left">
+                {value}
+              </p>
             </article>
           ))}
         </div>

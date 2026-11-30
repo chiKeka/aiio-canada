@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/api/construction/demand': ['./public/data/construction/snapshot.json'],
     '/': ['./public/data/construction/snapshot.json'],
+    '/overview': ['./public/data/construction/snapshot.json'],
     '/delivery': ['./public/data/construction/snapshot.json'],
     '/api/briefing': [
       './assets/presentations/alberta-briefing-template.pptx',

@@ -49,10 +49,10 @@ export default function PressurePage() {
             2023=100 · not seasonally adjusted
           </span>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-x-5 gap-y-3 border-y border-line py-3 sm:grid-cols-2 lg:grid-cols-4">
           {prices.map((price) => (
             <article
-              className="rounded-lg border border-line bg-surface p-5"
+              className="min-w-0 py-3"
               key={`${price.indicator_id}-${price.geography_id}`}
             >
               <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-subtle">
@@ -61,7 +61,7 @@ export default function PressurePage() {
                   ? 'School'
                   : 'Non-residential'}
               </p>
-              <p className="mt-5 font-mono text-2xl font-semibold text-brand">
+              <p className="mt-3 font-[Georgia,serif] text-4xl font-normal tabular-nums text-brand">
                 {price.value.toFixed(1)}
               </p>
               <p className="mt-1 text-xs text-subtle">

@@ -9,7 +9,7 @@ export default function HistoricalAnalogPage() {
     <ResearchShell>
       <PageIntro
         eyebrow="Historical evidence · Alberta"
-        title="What happened during Alberta’s previous investment boom?"
+        title="Historical comparison"
         description="A worked comparison of construction prices and labour response during 2005–2008, using contemporaneous public sources."
       />
       <div className="mx-auto max-w-[1440px] space-y-7 px-5 py-8 sm:px-8">
