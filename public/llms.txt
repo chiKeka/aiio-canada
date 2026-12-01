@@ -1,0 +1,40 @@
+# AI Infrastructure Impact Observatory (AIIO Canada)
+
+> An independent public research program examining how AI infrastructure investment may reshape Canadian public infrastructure cost, capacity and delivery. Alberta is the initial research focus. The public site distinguishes observed evidence, research classifications, historical analogues, inferred measures and explicitly conditional scenarios.
+
+Canonical site: https://aiio.brunochikeka.com/
+Research portfolio: https://brunochikeka.com/
+Researcher: Bruno Chikeka.
+
+## Research and evidence
+
+- [Research overview](https://aiio.brunochikeka.com/research): Research workspaces, questions and evidence.
+- [Evidence register](https://aiio.brunochikeka.com/evidence): Public sources, source dates, geography, evidence status and project announcement records.
+- [Methods and limitations](https://aiio.brunochikeka.com/methods): Provenance, modelling, validation, release controls and independent-review boundaries.
+- [Status](https://aiio.brunochikeka.com/status): Current public release and evidence status.
+- [Research digest](https://aiio.brunochikeka.com/digest): Dated research updates; review status is not publication approval.
+- [Machine-readable release](https://aiio.brunochikeka.com/data/latest.json): Committed public baseline, source records, scenarios, manifest and limitations.
+- [Downloads](https://aiio.brunochikeka.com/downloads): Public research artefacts and accompanying context.
+
+## Research workspaces
+
+- [Alberta overview](https://aiio.brunochikeka.com/overview): Alberta-first infrastructure and shared-resource context.
+- [Construction demand](https://aiio.brunochikeka.com/construction): Quarterly scenarios, benchmarks and construction-demand methods.
+- [Construction pilot](https://aiio.brunochikeka.com/construction/pilot): Public pilot workspace.
+- [Resource pressure](https://aiio.brunochikeka.com/pressure): Labour and material pressure evidence and modelling.
+- [Delivery exposure](https://aiio.brunochikeka.com/delivery): Project and shared-resource decision context.
+- [Historical analogue](https://aiio.brunochikeka.com/historical-analog): Historical cost and workforce response, not a forecast.
+- [Scenario explorer](https://aiio.brunochikeka.com/scenario): Conditional scenario assumptions and outputs.
+- [Project scenario](https://aiio.brunochikeka.com/project-scenario): Illustrative project sensitivities, not a project-specific cost forecast.
+
+## Evidence boundaries
+
+- At the creation of this index (1 December 2026), the committed public baseline has an as-of date of 31 August 2026 and the digest is dated 31 August 2026, with review status. Consult the current machine-readable release, evidence register and individual workspace dates before citing.
+- Source vintages and observation periods vary; neither the website visit date nor the deployment date is an observation date.
+- Announced investments are not committed or realised expenditure. Missing amounts are not zero; enabling-power and core data-centre estimates are separate.
+- Conditional scenarios and historical analogues are not measured impacts, causal estimates or forecasts.
+- The public release is a research prototype. Public projections, project-cost translation and AI attribution remain withheld where review and evidence requirements are not satisfied. Passing an internal gate does not independently authorize publication.
+- Cite the originating public source, observation period, geography, evidence status and applicable limitations; distinguish the author's interpretation from the underlying observation.
+
+Public repository: https://github.com/chiKeka/aiio-canada
+Sitemap: https://aiio.brunochikeka.com/sitemap.xml
