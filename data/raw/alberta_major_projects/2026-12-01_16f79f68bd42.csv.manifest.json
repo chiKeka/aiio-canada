@@ -1,0 +1,13 @@
+{
+  "archive_path": "data/review-candidates/weekly-evidence-2026-12-01-20261201T052855707863Z/data/raw/alberta_major_projects/2026-12-01_16f79f68bd42.csv",
+  "byte_length": 965933,
+  "content_hash": "sha256:16f79f68bd42b2ca1f6fc73812af085b30ecc2b54f843dd8713964af0a88c9e1",
+  "content_type": "text/csv",
+  "effective_url": "https://www.majorprojects.alberta.ca/BulkAction",
+  "original_archive_path": "data/raw/alberta_major_projects/2026-12-01_16f79f68bd42.csv",
+  "result": "success",
+  "retrieval_id": "RET_ALBERTA_MAJOR_PROJECTS_16f79f68bd42b2ca",
+  "retrieved_at": "2026-12-01T05:29:04+00:00",
+  "review_status": "candidate_only_not_release_promoted",
+  "source_id": "ALBERTA_MAJOR_PROJECTS"
+}

@@ -1,0 +1,13 @@
+{
+  "archive_path": "data/review-candidates/weekly-evidence-2026-12-01-20261201T052855707863Z/data/raw/canadabuys_contract_history_fy2026_2027/2026-12-01_510cfc57016d.csv",
+  "byte_length": 7893362,
+  "content_hash": "sha256:510cfc57016dea71bce89a14a58080b0ae78a270b6e96f4b266befd55b0dd0be",
+  "content_type": "application/octet-stream",
+  "effective_url": "https://canadabuys.canada.ca/opendata/pub/2026-2027-contractHistory-contratsOctroyes.csv",
+  "original_archive_path": "data/raw/canadabuys_contract_history_fy2026_2027/2026-12-01_510cfc57016d.csv",
+  "result": "success",
+  "retrieval_id": "RET_CANADABUYS_CONTRACT_HISTORY_FY2026_2027_510cfc57016dea71",
+  "retrieved_at": "2026-12-01T05:28:57+00:00",
+  "review_status": "candidate_only_not_release_promoted",
+  "source_id": "CANADABUYS_CONTRACT_HISTORY_FY2026_2027"
+}
