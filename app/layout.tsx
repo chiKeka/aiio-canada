@@ -29,15 +29,15 @@ export const metadata: Metadata = {
     siteName: 'AIIO Canada',
     title: 'AIIO Canada | AI Infrastructure Impact Observatory',
     description: 'A public research program tracking how AI infrastructure investment changes the cost, capacity, and delivery of Canadian public infrastructure.',
-    images: [{ url: '/social-aiio-v1.png', width: 1200, height: 630, alt: 'AIIO Canada: AI Infrastructure Impact Observatory. Investment, cost, capacity and delivery.' }],
+    images: [{ url: '/social-aiio-v2.png', width: 1200, height: 630, alt: 'AIIO Canada: AI Infrastructure Impact Observatory. Investment, cost, capacity and delivery.' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AIIO Canada | AI Infrastructure Impact Observatory',
     description: 'A public research program tracking how AI infrastructure investment changes the cost, capacity, and delivery of Canadian public infrastructure.',
-    images: [{ url: '/social-aiio-v1.png', alt: 'AIIO Canada: AI Infrastructure Impact Observatory. Investment, cost, capacity and delivery.' }],
+    images: [{ url: '/social-aiio-v2.png', alt: 'AIIO Canada: AI Infrastructure Impact Observatory. Investment, cost, capacity and delivery.' }],
   },
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', sizes: 'any' }] },
 };
 
 export default function RootLayout({
