@@ -1,0 +1,16 @@
+{
+  "upstream": "shadcn@4.23.1",
+  "resolved": "https://registry.npmjs.org/shadcn/-/shadcn-4.23.1.tgz",
+  "integrity": "sha512-ijHmN8Ji9ff2aTlI2dgOl2ZBrnmgNMv5B0wNAViWFgwCHnFAgsebHUN70fx06fe4poyqKQ6UUy5hJvj+fA986w==",
+  "license": "MIT",
+  "files": {
+    "tailwind.css": {
+      "upstreamPath": "dist/tailwind.css",
+      "sha256": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae"
+    },
+    "LICENSE.md": {
+      "upstreamPath": "LICENSE.md",
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    }
+  }
+}

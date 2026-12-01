@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,8 +44,8 @@ function resolvedVersion(parent, dependency) {
   }
   throw new Error(`No resolved package identity for ${dependency}`);
 }
-// Legacy consumers removed by shadcn 4.23.1 must stay absent. An absent
-// path passes only after the lock and installed graph both establish absence.
+// Removed consumers must stay absent. Absence requires the lock and installed
+// graph to agree, not merely an import that happens to fail.
 function assertRemovedPackage(dependency, entry = dependency) {
   const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
   assert.ok(
@@ -52,6 +53,10 @@ function assertRemovedPackage(dependency, entry = dependency) {
       key.endsWith(`node_modules/${dependency}`),
     ),
     dependency,
+  );
+  assert.ok(
+    !existsSync(join('node_modules', dependency, 'package.json')),
+    `Removed package still installed: ${dependency}`,
   );
   assert.throws(
     () => require.resolve(entry),
@@ -67,8 +72,6 @@ void test('each actual dependency consumer resolves the official same-major patc
   assertRemovedPackage('express');
   assertRemovedPackage('proxy-addr');
   for (const [parent, dependency, version] of [
-    ['shadcn', '@modelcontextprotocol/server', '2.4.0'],
-    ['shadcn', 'postcss-selector-parser', '7.1.6'],
     ['next', 'sharp', '0.35.5'],
     ['miniflare', 'sharp', '0.35.5'],
     ['@tailwindcss/node', 'source-map-js', '1.2.2'],
@@ -80,6 +83,36 @@ void test('each actual dependency consumer resolves the official same-major patc
       version,
       `${parent} -> ${dependency}`,
     );
+});
+void test('unused shadcn CLI and its advisory chain are absent', () => {
+  const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+  assert.equal(manifest.dependencies.shadcn, undefined);
+  assert.equal(manifest.devDependencies?.shadcn, undefined);
+  assert.equal(manifest.dependencies['@shadcn/react'], '0.3.0');
+  for (const dependency of [
+    'shadcn', '@shadcn/registry', '@dotenvx/dotenvx', 'execa', 'cross-spawn',
+    '@modelcontextprotocol/server', 'postcss-selector-parser',
+  ]) assertRemovedPackage(dependency);
+});
+void test('the local shadcn stylesheet and MIT license retain reviewed upstream bytes', () => {
+  const vendor = 'vendor/shadcn-styles';
+  const provenance = JSON.parse(readFileSync(join(vendor, 'provenance.json'), 'utf8'));
+  assert.equal(provenance.upstream, 'shadcn@4.23.1');
+  assert.equal(provenance.resolved, 'https://registry.npmjs.org/shadcn/-/shadcn-4.23.1.tgz');
+  assert.equal(provenance.integrity, 'sha512-ijHmN8Ji9ff2aTlI2dgOl2ZBrnmgNMv5B0wNAViWFgwCHnFAgsebHUN70fx06fe4poyqKQ6UUy5hJvj+fA986w==');
+  assert.equal(provenance.license, 'MIT');
+  const expected = {
+    'tailwind.css': ['dist/tailwind.css', '4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae'],
+    'LICENSE.md': ['LICENSE.md', '1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f'],
+  };
+  assert.deepEqual(Object.keys(provenance.files).sort(), Object.keys(expected).sort());
+  for (const [file, [upstreamPath, sha256]] of Object.entries(expected)) {
+    assert.deepEqual(provenance.files[file], { upstreamPath, sha256 });
+    assert.equal(createHash('sha256').update(readFileSync(join(vendor, file))).digest('hex'), sha256);
+  }
+  const css = readFileSync('app/globals.css', 'utf8');
+  assert.ok(css.includes("@import '../vendor/shadcn-styles/tailwind.css';"));
+  assert.ok(!css.includes('@import \'shadcn/tailwind.css\''));
 });
 void test('proxy subnet handling rejects spoofable mapped prefixes and preserves valid IPv4 trust', () => {
   // The historical behavior test stays available if this dependency returns.
@@ -108,6 +141,12 @@ void test(
   'long flat selectors preserve parsing without the quadratic input path',
   { timeout: 5000 },
   () => {
+    // Retain the historical behavioral check if a future reviewed consumer returns.
+    if (!Object.keys(JSON.parse(readFileSync('package-lock.json', 'utf8')).packages)
+      .some((key) => key.endsWith('node_modules/postcss-selector-parser'))) {
+      assertRemovedPackage('postcss-selector-parser');
+      return;
+    }
     isolated(`import selectorParser from 'postcss-selector-parser';
   const selector = '.a'.repeat(10000);
   const ast = selectorParser().astSync(selector);
