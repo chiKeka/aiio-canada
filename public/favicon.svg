@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AIIO Canada">
-  <rect width="64" height="64" rx="14" fill="#0b2a36"/>
-  <path d="M16 46 29 17h6l13 29h-8l-2.6-6.5H26.2L23.6 46Zm12.8-13h6L31.8 25Z" fill="#b9e5dc"/>
-  <circle cx="49" cy="16" r="5" fill="#d46d39"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Bruno Chikeka monogram</title>
+  <rect width="64" height="64" rx="10" fill="#182C3D"/>
+  <g fill="none" stroke="#F5F3EA" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M12 48V16h11l9 8v4l-5 4 5 4v4l-9 8H12M12 32h15"/>
+    <path d="M52 17H45l-8 8v14l8 8h7"/>
+  </g>
+  <circle cx="52" cy="17" r="3.4" fill="#F5F3EA"/>
 </svg>

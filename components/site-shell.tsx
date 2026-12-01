@@ -24,9 +24,7 @@ export function SiteHeader() {
           href="/"
           aria-label="AIIO Canada home"
         >
-          <span className="grid size-9 place-items-center rounded-full border border-[#bdd5ce] bg-white font-mono text-xs font-semibold text-[#17665f] shadow-[0_1px_2px_rgba(13,43,54,0.05)]">
-            <AtlasMark />
-          </span>
+          <AtlasMark />
           <span>
             <span className="block text-sm font-semibold tracking-[-0.02em]">
               AIIO Canada
@@ -142,9 +140,7 @@ export function WorkspaceShell({
           className="flex h-[60px] shrink-0 items-center gap-3 border-b border-line px-5"
           aria-label="AIIO Canada home"
         >
-          <span className="grid size-8 place-items-center rounded-full border border-brand/30 text-xs font-semibold">
-            <AtlasMark />
-          </span>
+          <AtlasMark size={32} />
           <span className="font-semibold">
             AIIO <span className="font-normal text-subtle">Canada</span>
           </span>
