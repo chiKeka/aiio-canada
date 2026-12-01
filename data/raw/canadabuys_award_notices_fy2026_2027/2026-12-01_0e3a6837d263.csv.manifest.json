@@ -1,0 +1,13 @@
+{
+  "archive_path": "data/review-candidates/weekly-evidence-2026-12-01-20261201T052855707863Z/data/raw/canadabuys_award_notices_fy2026_2027/2026-12-01_0e3a6837d263.csv",
+  "byte_length": 19861111,
+  "content_hash": "sha256:0e3a6837d263595d5f3b797e36c5ceb918203ac6e5990f9d06e02385a7a6f061",
+  "content_type": "application/octet-stream",
+  "effective_url": "https://canadabuys.canada.ca/opendata/pub/2026-2027-awardNotice-avisAttribution.csv",
+  "original_archive_path": "data/raw/canadabuys_award_notices_fy2026_2027/2026-12-01_0e3a6837d263.csv",
+  "result": "success",
+  "retrieval_id": "RET_CANADABUYS_AWARD_NOTICES_FY2026_2027_0e3a6837d263595d",
+  "retrieved_at": "2026-12-01T05:28:56+00:00",
+  "review_status": "candidate_only_not_release_promoted",
+  "source_id": "CANADABUYS_AWARD_NOTICES_FY2026_2027"
+}
