@@ -1,0 +1,36 @@
+{
+  "asset_class_count": 4,
+  "input_manifest": {
+    "data/model-runs/montreal_data_centre_permit_proxy_v0.1.json": "sha256:58d00c18e48deb6c842ffd4a14b3ba4c633d1c711767ed7f56d1e8feb66b6cfb",
+    "data/model-runs/toronto_data_centre_permit_proxy_v0.1.json": "sha256:5c66a53d108d32a69cbc6073408501a009a168b3fdc6b5c6a4b7d7708539c9da",
+    "data/model-runs/vancouver_data_centre_permit_proxy_v0.1.json": "sha256:1f45fdd677398b163ae1eac61fed2017a0d58ff5ec947d6f12131a3a7aa72abe",
+    "data/processed/bcpi_reference_van_tor_mtl.csv": "sha256:ac7f0603d84460c8049f335042d2ebc305671f1dab97174fdea159cfdbea1d4c",
+    "data/processed/montreal_data_centre_permit_proxy.csv": "sha256:5c28108fc7f77f657c95f092cbfd7dbe9eded79e0299635283f041a79e40f94f",
+    "data/processed/toronto_data_centre_permit_proxy.csv": "sha256:4e065268515d55a0b7bdc6c814260d7403f91e1f2a993540f8dd902941cda78b",
+    "data/processed/vancouver_data_centre_permit_proxy.csv": "sha256:7f9699483a8704cd9b550a58b907ecdfca7017b277118520a5820016a3908202"
+  },
+  "limitations": [
+    "Toronto contains cleared permits only, creating completion-lag right censoring relative to issued-permit feeds.",
+    "Permit counts can contain multiple trades or revisions for one underlying project.",
+    "Reported permit values are incomplete and are not comparable as realized expenditure.",
+    "BCPI is a market bid-price index, not project cost or schedule outturn."
+  ],
+  "market_count": 3,
+  "model_id": "AIIO_E2_COMPARISON_MARKET_PANEL_0_1",
+  "output_sha256": "sha256:a5de28632b39a3f0d27fa881b785b7497110cdea407a8b55a887c0702359c66f",
+  "permit_candidate_counts": {
+    "montreal": 14,
+    "toronto": 53,
+    "vancouver": 13
+  },
+  "publication_boundary": {
+    "ai_attributable_effect": null,
+    "causal_interpretation_authorized": false,
+    "descriptive_comparison_authorized": true,
+    "executive_calibration_authorized": false
+  },
+  "quarter_count": 38,
+  "row_count": 456,
+  "schema_version": "1.0.0",
+  "status": "comparison_market_proxy_panel"
+}
