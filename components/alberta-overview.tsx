@@ -458,7 +458,7 @@ export function AlbertaOverview({
         id="alberta-packages"
         title="Where construction resources intersect"
         tag="Engineering interpretation"
-        note="Typical scope classification, not measured quantities or incremental job demand. Location, package timing, cooling design, electrical architecture and prefabrication determine actual resource overlap."
+        note="Typical scope classification. Location, package timing, cooling design, electrical architecture and prefabrication determine actual resource overlap."
       >
         <Table
           caption="Civil electrical mechanical and utility resource intersections"
@@ -521,7 +521,7 @@ export function AlbertaOverview({
           <Metric
             label="Retirements"
             value={format(scalar('retirements_to2035'))}
-            detail="Part of recruitment context; not additional demand"
+            detail="Recruitment context"
           />
           <Metric
             label="Potential recruitment shortfall"

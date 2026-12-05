@@ -158,7 +158,7 @@ export function ScenarioLab({
             Versioned structural run
           </p>
           <p className="mt-1 break-words text-xs leading-5 text-subtle">
-            {selected.scenario_id} · no forecast authorization
+            {selected.scenario_id} · structural scenario
           </p>
           <p className="mt-2 text-[10px] leading-4 text-subtle">
             The URL records the selected variant and power case; it stores no

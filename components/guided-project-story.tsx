@@ -281,7 +281,7 @@ export function GuidedProjectStory({
                 {driver?.label ?? 'No driver available'}
               </h3>
               <p className="mt-2 text-xs text-subtle">
-                Structural relationships—not additional cost to sum.
+                Structural relationships between model components.
               </p>
               {edges.length ? (
                 edges.map((edge) => (

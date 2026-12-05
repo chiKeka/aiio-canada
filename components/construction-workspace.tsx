@@ -531,7 +531,7 @@ export function ConstructionWorkspace({
                   </li>)}
                 </ul>
                 <p className="mt-2 text-xs text-subtle">
-                  These are scenario dependency placeholders, not observed assets or commitments.
+                  Scenario dependency placeholders.
                   Baseline work is excluded from incremental cost; included costs cannot be counted
                   twice. Unknown assets do not supply measured demand to the schedule.
                   The JSON export preserves phase links, evidence, payer shares and reconciliation.
@@ -542,7 +542,7 @@ export function ConstructionWorkspace({
                 <p className="mt-2 text-sm text-subtle">
                   Same background demand in both cases; pro-rata allocation by Alberta trade,
                   with civil enabling works preceding electrical and mechanical packages.
-                  This precedence is a scenario assumption, not an observed project network.
+                  Precedence follows the scenario assumptions.
                   Other private demand defaults to zero and therefore remains omitted until entered.
                 </p>
                 <p className="mt-2 text-sm">
@@ -778,7 +778,7 @@ export function ConstructionWorkspace({
               Equipment procurement windows
             </h2>
             <p className="mt-2 text-sm text-subtle">
-              SourceBlue Q2 2026 · US national ranges, not Alberta quotes.
+              SourceBlue Q2 2026 · US national ranges.
               Exposure is measured before package float or critical-path
               assessment.
             </p>

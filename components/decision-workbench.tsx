@@ -165,7 +165,7 @@ export function DecisionWorkbench() {
                   evidence="calibration gap"
                   icon={LockKeyhole}
                   label="AI-attributable project cost"
-                  note="No defensible dollar or percentage estimate"
+                  note="Estimation eligibility pending"
                   tone="warning"
                   value="Not quantified"
                 />
@@ -173,7 +173,7 @@ export function DecisionWorkbench() {
                   evidence="counterfactual scenario"
                   icon={CalendarRange}
                   label="Scenario-window intersection"
-                  note={`${analysis.scenarioWindowStart}–${analysis.scenarioWindowEnd} input window; not a forecast`}
+                  note={`${analysis.scenarioWindowStart}–${analysis.scenarioWindowEnd} counterfactual input window`}
                   value={`${analysis.scenarioWindowYears.length} of ${duration} project years`}
                 />
                 <DecisionMetric
@@ -309,7 +309,7 @@ function ExecutiveDecisionBrief({
               Executive decision record · {analysis.analysisDate}
             </p>
             <h2 className="mt-2 text-2xl font-medium tracking-[-0.025em]">
-              Proceed with gated diligence—not an AI premium.
+              Prioritize evidence-led diligence.
             </h2>
             <p className="mt-2 max-w-3xl text-xs leading-5 text-subtle">
               The available evidence supports targeted market, procurement and
@@ -341,7 +341,7 @@ function ExecutiveDecisionBrief({
           <BriefFact
             label="Scenario intersection"
             value={scenarioIntersection}
-            note="Counterfactual input window—not a forecast"
+            note="Counterfactual input window"
           />
           <BriefFact
             label="AI cost increment"
@@ -547,7 +547,7 @@ function DecisionSignalRail() {
     {
       label: 'Historical analog',
       value: 'Available',
-      note: 'Stress test · not forecast',
+      note: 'Historical stress test',
       tone: 'border-t-[#57a8b2]',
     },
     {
@@ -1083,7 +1083,7 @@ function ProjectForm({
             ))}
           </NativeSelect>
           <p className="text-[10px] leading-4 text-subtle">
-            A declared stress-test schedule—not an inferred project cash flow.
+            A schedule based on declared stress-test inputs.
           </p>
         </Field>
         <label className="flex cursor-pointer gap-3 rounded-lg border border-line bg-surface p-3 text-[11px] leading-5 text-subtle">
@@ -1256,7 +1256,7 @@ function EvidenceChannels({ analysis }: { analysis: Analysis }) {
             Four-channel evidence check
           </p>
           <h2 className="mt-2 text-xl font-medium">
-            Do not let one signal stand in for the system.
+            Integrated evidence assessment
           </h2>
         </div>
         <span className="font-mono text-[9px] text-subtle">
@@ -1398,11 +1398,10 @@ function DecisionActions({ analysis }: { analysis: Analysis }) {
               Decision actions
             </p>
             <h2 className="mt-3 text-2xl font-medium tracking-[-0.035em]">
-              Turn evidence into a gate, not a guess.
+              Evidence-led decision actions
             </h2>
             <p className="mt-4 max-w-md text-sm leading-6 text-subtle">
-              The evidence can change diligence and sequencing today. It cannot
-              yet produce an AI-specific dollar contingency.
+              Current evidence informs diligence and sequencing. AI-specific dollar contingency remains unquantified.
             </p>
             <div className="mt-6 grid gap-2 text-xs">
               <CoverageRow label="Observed market screen" status="Available" />
