@@ -82,7 +82,7 @@ export function DecisionCockpitView({
         <span className="rounded-full border border-caution/30 px-3 py-1 text-xs text-caution">
           {isOfficial
             ? 'Scope-matched calibration'
-            : 'Assumption scenario · not validated'}
+            : 'Assumption scenario'}
         </span>
       </header>
       <nav
@@ -183,7 +183,7 @@ export function DecisionCockpitView({
             <div className={panel}>
               <h3 className="text-sm">Driver ranking · assumed peak weights</h3>
               <p className="mt-1 text-xs text-subtle">
-                Relative allocation, not measured cost contribution.
+                Relative scenario allocation.
               </p>
               {drivers.slice(0, 6).map((driver) => (
                 <div className="mt-3" key={driver.driver_id}>
@@ -305,7 +305,7 @@ export function DecisionCockpitView({
             </p>
             <p className="mt-2 text-xs text-subtle">
               {analysis.asset.profileNote} Highest absolute YoY component
-              change; not an AI effect.
+              change in the observed market index.
             </p>
             <p className="mt-2 break-all text-xs">
               {analysis.materials[0]?.source_id}
@@ -322,7 +322,7 @@ export function DecisionCockpitView({
               usable trades
             </p>
             <p className="text-sm">
-              Vacancies relative to 2021 workforce stock; not available workers.
+              Vacancies relative to 2021 workforce stock.
             </p>
             <p className="mt-2 text-xs text-subtle">
               Vacancies: {analysis.labourDates.vacancy} · workforce:{' '}

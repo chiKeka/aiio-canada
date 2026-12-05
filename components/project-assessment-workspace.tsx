@@ -658,7 +658,7 @@ export function ProjectAssessmentWorkspace({
               ? 'Conditional scenario'
               : 'Evidence needed'}
           </span>
-          <span className="text-subtle">User inputs · not a forecast</span>
+          <span className="text-subtle">User-defined scenario</span>
         </div>
         <h2
           id="owner-result-heading"
@@ -682,7 +682,7 @@ export function ProjectAssessmentWorkspace({
             <dd className="mt-1 break-words font-[Georgia,serif] text-3xl font-normal tracking-tight tabular-nums">
               {knownExposure ? money(exposed) : 'Unknown'}
               <p className="text-xs font-normal text-subtle">
-                At risk, not added cost
+                Cost exposure at risk
               </p>
             </dd>
           </div>
@@ -1433,7 +1433,7 @@ export function ProjectAssessmentWorkspace({
         </h2>
         <p>
           Same configuration and package inputs as the displayed assessment.
-          Conditional planning scenario; no causal AI premium.
+          Conditional planning scenario · AI premium unquantified
         </p>
         <pre className="mt-4 whitespace-pre-wrap break-words text-xs">
           {JSON.stringify(record(), null, 2)}

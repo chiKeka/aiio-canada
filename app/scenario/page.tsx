@@ -56,7 +56,7 @@ export default async function ScenarioPage({
       <PageIntro
         eyebrow="Scenario laboratory"
         title="Scenario lab"
-        description="Compare four versioned stress cases that isolate timing and local capture while keeping the total program, component mix and graph fixed. Each choice is a reproducible structural run—not a forecast, finding, cost-escalation estimate or project-delay prediction."
+        description="Compare four versioned stress cases that isolate timing and local capture while keeping the total program, component mix and graph fixed. Each choice is a reproducible structural stress test."
       />
       {evidence ? <ObservedPowerBoundary evidence={evidence} /> : null}
       <section className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 lg:px-8 lg:py-8">

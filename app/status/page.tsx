@@ -114,8 +114,7 @@ export default function StatusPage() {
             <TriangleAlert className="size-6" />
             <h2 className="mt-6 text-lg font-medium">Research boundary</h2>
             <p className="mt-2 text-sm leading-6">
-              No AI-attributable cost premium or project delay is authorized.
-              This is a visible safeguard, not an outage.
+              AI-attributable cost and delay estimates await research authorization.
             </p>
           </div>
         </div>

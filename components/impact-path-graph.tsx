@@ -123,7 +123,7 @@ export function ImpactPathGraph({
           <span className="font-mono text-[10px] text-subtle">
             {view === 'schedule'
               ? 'asset-specific outcome ancestry'
-              : 'common model cost branch · not a project cost forecast'}
+              : 'common model cost-signal pathway'}
           </span>
         </div>
 
@@ -255,7 +255,7 @@ export function ImpactPathGraph({
             <div className="mt-5 flex gap-2 rounded-lg bg-surface p-3 text-[11px] leading-5 text-subtle">
               <Info className="mt-0.5 size-3.5 shrink-0 text-brand" />
               Graph weights, retention and absorption are declared assumptions.
-              The graph ranks mechanisms; it does not estimate dollars or days.
+              The graph ranks mechanisms by structural pressure.
             </div>
           </aside>
         </div>

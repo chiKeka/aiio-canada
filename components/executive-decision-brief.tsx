@@ -60,7 +60,7 @@ export function ExecutiveDecisionBrief({
         <p className="mt-2 text-sm">
           {record.model.is_scope_matched_calibration
             ? 'Scope-matched calibration'
-            : 'Assumption scenario · not a validated estimate'}{' '}
+            : 'Assumption scenario'}{' '}
           · {project.approval_stage.replaceAll('_', ' ')}
         </p>
       </header>

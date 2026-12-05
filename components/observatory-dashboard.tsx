@@ -121,7 +121,7 @@ const attributionDomainMeta = [
     label: 'Regional activity controls',
     role: 'Control domain',
     summary:
-      'Quarterly building investment and construction prices are available as controls, not as an AI treatment or public-project outcome.',
+      'Quarterly building investment and construction prices serve as regional controls.',
   },
 ];
 
@@ -208,7 +208,7 @@ export function ObservatoryDashboard() {
               [
                 'Candidate panel rows',
                 empiricalEstimation.panel_summary.row_count,
-                'Not a valid estimation sample',
+                null,
               ],
               [
                 'Eligible panel rows',
@@ -232,7 +232,7 @@ export function ObservatoryDashboard() {
                 <p className="my-1 font-[Georgia,serif] text-4xl font-normal tracking-tight tabular-nums text-ink">
                   {Number(value).toLocaleString('en-CA')}
                 </p>
-                <p className="text-xs leading-5 text-subtle">{note}</p>
+                {note && <p className="text-xs leading-5 text-subtle">{note}</p>}
               </div>
             ))}
           </div>
@@ -443,7 +443,7 @@ export function ObservatoryDashboard() {
         <div className="relative mx-auto grid max-w-[1440px] gap-6 px-5 py-6 sm:px-8 xl:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:px-8">
           <div className="inline-flex items-center gap-2 border-l-2 border-caution/40 bg-caution-soft px-3 py-2 text-xs font-semibold text-caution xl:col-span-2">
             <AlertTriangle className="size-4" /> Counterfactual structural
-            diagnostic · not a finding or forecast
+            diagnostic
           </div>
           <div className="max-w-4xl">
             <div className="mb-5 flex flex-wrap items-center gap-2">
@@ -520,7 +520,7 @@ export function ObservatoryDashboard() {
                   variant="outline"
                   className="border-caution/30 bg-caution-soft text-caution"
                 >
-                  Uncalibrated · not a forecast
+                  Uncalibrated scenario
                 </Badge>
               </CardAction>
             </CardHeader>
@@ -840,8 +840,7 @@ export function ObservatoryDashboard() {
                   </p>
                 </div>
                 <h3 className="mt-3 text-2xl font-medium tracking-[-0.035em] sm:text-2xl">
-                  The candidate map is large enough. The evidence is not yet
-                  eligible.
+                  Candidate coverage and estimation eligibility
                 </h3>
                 <p className="mt-3 max-w-2xl text-sm leading-6 text-subtle">
                   Eleven hash-locked evidence receipts are assigned to every
@@ -973,7 +972,7 @@ export function ObservatoryDashboard() {
               <div className="flex items-center gap-2 text-subtle">
                 <Building2 className="size-4" />
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em]">
-                  Municipal permit treatment proxy · not authorizing
+                  Municipal permit treatment proxy · eligibility pending
                 </p>
               </div>
               <p className="mt-2 text-sm leading-6 text-subtle">
@@ -1077,7 +1076,7 @@ export function ObservatoryDashboard() {
               <div className="flex items-center gap-2 text-caution">
                 <AlertTriangle className="size-4" />
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em]">
-                  Procurement outcome feasibility · not authorizing
+                  Procurement outcome feasibility · eligibility pending
                 </p>
               </div>
               <p className="mt-2 text-sm leading-6 text-caution">

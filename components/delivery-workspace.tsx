@@ -142,7 +142,7 @@ export function DeliveryWorkspace({
         <h2 className="text-xl font-semibold">Pipeline certainty</h2>
         <p className="text-sm text-subtle">
           Reported stage is not verification of financing, permits or utility
-          readiness. “Unverified” is a coverage gap, not a negative finding.
+          readiness. “Unverified” indicates a coverage gap.
           Campus totals remain withheld until phase relationships are verified.
         </p>
         <GridTable

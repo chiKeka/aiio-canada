@@ -97,7 +97,7 @@ export function ExecutiveEvidenceLens({
               <dd>{signal.supports}</dd>
             </div>
             <div>
-              <dt className="text-caution">Does not establish</dt>
+              <dt className="text-caution">Evidence boundary</dt>
               <dd>{signal.limitation}</dd>
             </div>
           </dl>
