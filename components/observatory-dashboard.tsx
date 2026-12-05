@@ -208,7 +208,7 @@ export function ObservatoryDashboard() {
               [
                 'Candidate panel rows',
                 empiricalEstimation.panel_summary.row_count,
-                'Not a valid estimation sample',
+                null,
               ],
               [
                 'Eligible panel rows',
@@ -232,7 +232,7 @@ export function ObservatoryDashboard() {
                 <p className="my-1 font-[Georgia,serif] text-4xl font-normal tracking-tight tabular-nums text-ink">
                   {Number(value).toLocaleString('en-CA')}
                 </p>
-                <p className="text-xs leading-5 text-subtle">{note}</p>
+                {note && <p className="text-xs leading-5 text-subtle">{note}</p>}
               </div>
             ))}
           </div>

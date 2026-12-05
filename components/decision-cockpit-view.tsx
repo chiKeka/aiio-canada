@@ -82,7 +82,7 @@ export function DecisionCockpitView({
         <span className="rounded-full border border-caution/30 px-3 py-1 text-xs text-caution">
           {isOfficial
             ? 'Scope-matched calibration'
-            : 'Assumption scenario · not validated'}
+            : 'Assumption scenario'}
         </span>
       </header>
       <nav

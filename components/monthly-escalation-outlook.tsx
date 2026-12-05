@@ -163,7 +163,7 @@ export function MonthlyEscalationOutlook({
           <span className="rounded-full border border-caution/30 px-3 py-1 text-xs text-caution">
             {isOfficial
               ? 'Scope-matched calibrated input'
-              : 'Assumption scenario · not a validated estimate'}
+              : 'Assumption scenario'}
           </span>
         </div>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 2xl:grid-cols-4">

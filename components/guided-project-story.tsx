@@ -122,7 +122,7 @@ export function GuidedProjectStory({
           <span className="text-xs text-caution">
             {isOfficial
               ? 'Scope-matched calibration'
-              : 'Assumption scenario · not a validated estimate'}
+              : 'Assumption scenario'}
           </span>
         </header>
         {step === 0 ? (
